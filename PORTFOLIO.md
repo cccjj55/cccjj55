@@ -29,6 +29,8 @@
 
 ---
 
+| 车队交通仿真 | Python · 网格占用 · 单向环路 · 多进程 | [ros2-warehouse-amr](https://github.com/cccjj55/ros2-warehouse-amr) 的 `warehouse_amr_fleet`：16 台机器人 730 orders/h（8× 机器人只换来 7.6× 订单）；并行扫描 300 s 任务 3.08× / 900 s 任务 10.56× | ✅ 实测 + CI |
+
 ## B. 机器人仿真栈 / Robotics Simulation
 
 | 引擎 / 工具 | 用途 | 证据 | 状态 |
