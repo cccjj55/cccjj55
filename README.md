@@ -1,30 +1,28 @@
-# 陈泽一 · Zeyi Chen
+Hi, I'm **Zeyi Chen ** — M.Sc. Mechanical Engineering @ Zhejiang University (B.Eng. @ CSU).
 
-浙江大学机械工程方向，杭州。做机器人仿真、有限元和 CUDA 性能优化。我的研究从 PEM 电解水多物理场建模起步，现在也给机器人任务和 GPU 求解器写自动化测试。
+My path started in **multiphysics PEM electrolyzer simulation** (COMSOL / Simulink, 3 Q1 papers including 1st-author in *IJHE*, 2 granted patents) and Formula-style vehicle integration. That pulled me into a habit I couldn't drop when moving into robotics and GPU computing: **whenever a simulator or solver claims "10× faster", I pin the hardware, check numerical equivalence against a serial reference (`max|diff|` or exact checksum), and measure where time actually goes** — keeping negative results (`0.05×` GIL contention, `0.44×` CUDA host sync, intra-node `MPI_Isend` overhead) right next to the wins.
 
-**[仓储机器人](https://github.com/cccjj55/nav2-mission-fsm)**　·　**[CAE 与封装仿真](https://github.com/cccjj55/chiplet-signoff-cuda)**　·　**[GPU 推理](https://github.com/cccjj55/cuda-omp-roofline/tree/main/inference)**　·　[全部 14 个项目](https://github.com/cccjj55/cccjj55/blob/main/PORTFOLIO.md)
+[![CI](https://github.com/cccjj55/nav2-mission-fsm/actions/workflows/ci.yml/badge.svg)](https://github.com/cccjj55/nav2-mission-fsm/actions)
 
-### [机械臂到位了，箱子真的被提起来了吗？](https://github.com/cccjj55/nav2-mission-fsm)
+### Embodied Simulation & Robotics Stack
 
-[![MuJoCo 三路同步回放，左侧稳定抬起 119.6 mm，中间空抓，右侧碰架即停](assets/pick_replay.gif)](https://github.com/cccjj55/nav2-mission-fsm/blob/master/docs/GRASP_REPORT.md)
+- [mujoco-omp-rollout](https://github.com/cccjj55/mujoco-omp-rollout) — MuJoCo `mj_step` across Python threads (`0.05×`), persistent multiprocessing (`5.62×`), `mujoco.rollout`, and a reusable C++17 OpenMP `RolloutPool` (`11.11×` / `10.75M env-steps/s`, `atol=1e-12`) ![v](https://img.shields.io/github/v/release/cccjj55/mujoco-omp-rollout?display_name=tag&style=flat&color=0f766e)
+- [sim-dt-pareto](https://github.com/cccjj55/sim-dt-pareto) — paired throughput (`env-steps/s`) vs integrator step `dt` RMSE frontier (`MuJoCo` CPU flat at `212k` vs `MJX` CPU scaling to `522k`) ![v](https://img.shields.io/github/v/release/cccjj55/sim-dt-pareto?display_name=tag&style=flat&color=0f766e)
+- [sim-claims-ledger](https://github.com/cccjj55/sim-claims-ledger) — reproducible claims ledger tracking hardware, version, and `UPSTREAM / 3P / MEASURED` evidence pills (`docs/claims_overview.svg`) ![v](https://img.shields.io/github/v/release/cccjj55/sim-claims-ledger?display_name=tag&style=flat&color=0f766e)
+- [nav2-mission-fsm](https://github.com/cccjj55/nav2-mission-fsm) — ROS 2 Humble warehouse AMR: Nav2 bringup wrapper + ROS-free mission FSM (24 unit tests in 0.2 s) ![v](https://img.shields.io/github/v/release/cccjj55/nav2-mission-fsm?display_name=tag&style=flat&color=0f766e)
+- [servo-frame-probe](https://github.com/cccjj55/servo-frame-probe) — 1 kHz binary servo frame protocol (`CRC-16/CCITT-FALSE` over `seq..payload`) and P50/P95/P99 jitter analyzer ![v](https://img.shields.io/github/v/release/cccjj55/servo-frame-probe?display_name=tag&style=flat&color=0f766e)
+- [lerobot-qc-pipeline](https://github.com/cccjj55/lerobot-qc-pipeline) — trajectory resampling, `k×MAD` outlier filtering, and dataset card checks prior to BC/ACT training ![v](https://img.shields.io/github/v/release/cccjj55/lerobot-qc-pipeline?display_name=tag&style=flat&color=0f766e)
 
-左边的箱子抬升了 **119.6 mm**。中间的吸盘只高了 **12 mm**，机械臂到位却没接触箱子。右边在碰到货架时停下。我用接触、碰撞和箱体位移判分，在 MuJoCo 中接触对齐后才启用理想吸附约束。
+### HPC & Multiphysics Solvers
 
-[三次运行记录](https://github.com/cccjj55/nav2-mission-fsm/blob/master/docs/pick_cases.jsonl)　·　[Nav2 超时后，旧目标返回成功怎么办？](https://github.com/cccjj55/nav2-mission-fsm/blob/master/warehouse_amr_mission/test/test_goal_lifecycle.py)
+- [chiplet-signoff-cuda](https://github.com/cccjj55/chiplet-signoff-cuda) — 2.5D Chiplet thermal (`51.2–127.2 °C`) & PDN IR-drop (`69.2 mV`) solver: mixed FP32-RBGS + FP64 IR beats NVIDIA `cuSPARSE` **`2.02×–2.27×`** (`25.9×` vs 24t CPU) at `1024²`, Kirchhoff balance `< 2e-11`, backed by `ncu` hardware counters ![v](https://img.shields.io/github/v/release/cccjj55/chiplet-signoff-cuda?display_name=tag&style=flat&color=0f766e)
+- [cuda-omp-roofline](https://github.com/cccjj55/cuda-omp-roofline) — `axpy` / `reduce` / `softmax` (`32.3×`) / GEMM (`4×4` reg-tile `7.14 TFLOP/s` vs `cuBLAS` FP32 `18.6` / FP16 Tensor Core `55.33 TFLOP/s`) + `ncu` MIO-stall profiling & roofline plot ![v](https://img.shields.io/github/v/release/cccjj55/cuda-omp-roofline?display_name=tag&style=flat&color=0f766e)
+- [fem-diffusion-cuda](https://github.com/cccjj55/fem-diffusion-cuda) — 2D P1 FEM assembly (8-color lock-free CSR) + CG on CPU & CUDA: device loop lifts `159k` DOF from `0.44×` to `1.15×` (`2.91×` at `638k`, `392.9 GB/s` SpMV); Jacobi PCG cuts graded-diffusivity iterations `2.96×` (`2.70×` wall speedup) ![v](https://img.shields.io/github/v/release/cccjj55/fem-diffusion-cuda?display_name=tag&style=flat&color=0f766e)
+- [jacobi-halo-mpi](https://github.com/cccjj55/jacobi-halo-mpi) — 2D Jacobi domain decomposition (`MPI_Sendrecv` vs non-blocking `MPI_Isend/Irecv` interior overlap), rank-invariant checksum gates, and L3-threshold (`6.43×` @ `1024²` vs `3.25×` @ `2048²`) + intra-node overlap analysis ![v](https://img.shields.io/github/v/release/cccjj55/jacobi-halo-mpi?display_name=tag&style=flat&color=0f766e)
 
-### 两个 GPU 实验 · CUDA & scientific computing
+### Reproducibility Tooling
 
-| [芯粒最热的位置，压降也最大吗？](https://github.com/cccjj55/chiplet-signoff-cuda) | [漏算一半，为什么测试还会通过？](https://github.com/cccjj55/cuda-omp-roofline) |
-| --- | --- |
-| [![合成芯粒布局的温度、压降与重叠区域](assets/hotspots.png)](https://github.com/cccjj55/chiplet-signoff-cuda) | [![96 阶矩阵乘的旧输出、缺失检测和修复结果](assets/gemm_coverage.png)](https://github.com/cccjj55/cuda-omp-roofline) |
-| 我用 CUDA 分别求解温度和供电压降，再按坐标叠加。合成布局上，两组最极端的 164 个采样点中有 **126 个重合**。 | 上个核的结果遮住了 **5,120 个漏写位置**。我用 NaN 预填暴露问题，再修复边界分块，验证全部 9,216 个输出。 |
-| [查看坐标与统计](https://github.com/cccjj55/chiplet-signoff-cuda/blob/main/results/hotspots_512.json) | [查看 GPU 对照](https://github.com/cccjj55/cuda-omp-roofline/blob/main/docs/probe96.csv) |
+- [dsh-plugin-bench](https://github.com/cccjj55/dsh-plugin-bench) — command runner with dual noise gates (`spread` + `cv`), baseline delta tracking, and hardware fingerprinting (31 tests across Linux/Windows/macOS) ![v](https://img.shields.io/github/v/release/cccjj55/dsh-plugin-bench?display_name=tag&style=flat&color=0f766e)
+- [dsh-plugin-wsl](https://github.com/cccjj55/dsh-plugin-wsl) — run Linux toolchain builds cleanly inside WSL2 from Windows workflows ![v](https://img.shields.io/github/v/release/cccjj55/dsh-plugin-wsl?display_name=tag&style=flat&color=0f766e)
 
-### 更多可复现实验
-
-- [有限元求解器](https://github.com/cccjj55/fem-diffusion-cuda)　同功率热源放在材料的哪一侧更凉？怎样发现残差超标？
-- [MuJoCo 批量仿真](https://github.com/cccjj55/mujoco-omp-rollout)　用 C++ 和 OpenMP 并行检查分拣拨杆的 13 个释放角。
-- [机器人示教数据](https://github.com/cccjj55/lerobot-qc-pipeline)　日志里空了 426.7 ms，如何避免插值编造动作？
-- [仓储路径规划](https://github.com/cccjj55/cccjj55/tree/main/cases/warehouse)　直径 50 cm 的机器人，为什么会被规划进 40 cm 的缝？
-
-[项目索引与原始数据](https://github.com/cccjj55/cccjj55/blob/main/PORTFOLIO.md)　·　[故障复现笔记](https://github.com/cccjj55/cccjj55/blob/main/PROJECTS.md)
+> More notes: [Portfolio evidence matrix](https://github.com/cccjj55/cccjj55/blob/main/PORTFOLIO.md) · [Architecture & negative results](https://github.com/cccjj55/cccjj55/blob/main/PROJECTS.md)
