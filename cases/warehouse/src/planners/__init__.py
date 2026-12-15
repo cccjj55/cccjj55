@@ -1,0 +1,1 @@
+"""Static warehouse route study."""

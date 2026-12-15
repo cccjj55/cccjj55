@@ -1,0 +1,33 @@
+name: Reproduce examples
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  examples:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy shapely matplotlib openpyxl pytest
+      - name: Test path geometry and replay the route counterexample
+        working-directory: cases/warehouse
+        run: |
+          python -m pytest -q
+          python -m scripts.warehouse_case
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          rows = json.loads(Path("results/warehouse/warehouse_cases.json").read_text())["runs"]
+          assert len(rows) == 60
+          for radius, valid in [(0., 0), (.25, 20), (.35, 20)]:
+              cases = [r for r in rows if r["planning_radius_m"] == radius]
+              assert len(cases) == 20 and sum(r["valid"] for r in cases) == valid
+          PY
+      - name: Recompute completion rates from the three saved counts
+        working-directory: cases/fleet
+        run: |
+          python audit_summary.py docs/counts.csv --out results | tee rates.txt
+          grep -F 'pooled=120/180 = 66.67%, mean across sites=76.11%' rates.txt
+          test -s results/completion.png
