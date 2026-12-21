@@ -1,6 +1,8 @@
 # Zeyi Chen
 
-Mechanical engineering graduate researcher at Zhejiang University. I build and benchmark **robot simulation, GPU numerical solvers, and chiplet thermal models**. My background is in multiphysics modeling with COMSOL and Simulink.
+Hi, I'm **Zeyi Chen ** — M.Sc. Mechanical Engineering @ Zhejiang University (B.Eng. @ CSU).
+
+I build and benchmark **robot simulation, GPU numerical solvers, and chiplet thermal models**. My background is in multiphysics modeling with COMSOL and Simulink.
 
 ## Selected work
 
